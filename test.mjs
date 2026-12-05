@@ -9,6 +9,6 @@ const suffixes=[
 function pitch(note){return {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[note[0]]+(note.includes('♭')?-1:1)*(note.length-1)}
 for(const key of keys)for(const [s,mode] of Object.keys(scales).entries())for(const seventh of [0,1]){
  const chords=calculate(key,mode,seventh);assert.equal(chords.length,7);assert.equal(chords[0].note,key);
- chords.forEach(({note,chord},i)=>{assert.equal(chord,note+suffixes[s][seventh][i]);assert.equal((pitch(chords[(i+1)%7].note)-pitch(note)+24)%12,offsets[s][i])});
+ chords.forEach(({note,chord},i)=>{assert.match(note,/^[A-G][♯♭]?$/);assert.equal(chord,note+suffixes[s][seventh][i]);assert.equal((pitch(chords[(i+1)%7].note)-pitch(note)+24)%12,offsets[s][i])});
 }
 console.log('102 combinations passed');
