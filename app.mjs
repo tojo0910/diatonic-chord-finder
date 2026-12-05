@@ -1,4 +1,4 @@
-import {calculate,keys,scales} from './theory.mjs';
+import {calculate,keys,scales} from './theory.mjs?v=3';
 const $=id=>document.getElementById(id);
 const key=$('key'),mode=$('mode');
 keys.forEach(k=>key.add(new Option(k,k)));
